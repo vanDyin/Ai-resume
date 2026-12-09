@@ -1,0 +1,76 @@
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #202b35; background: #f5f7f8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: min(1040px, calc(100% - 40px)); margin: 0 auto; }
+.topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e4e9ec; }
+.brand { color: #172f42; font-size: 21px; font-weight: 750; letter-spacing: -.7px; text-decoration: none; }
+.brand span { color: #22a885; }
+.local-badge { color: #278268; background: #e7f5ef; border-radius: 20px; padding: 8px 12px; font-size: 12px; }
+.intro { padding: 58px 0 34px; }
+.eyebrow { color: #219878; font-size: 11px; font-weight: 700; letter-spacing: 1.35px; }
+h1 { margin: 13px 0; color: #192f40; font-size: clamp(34px, 5vw, 52px); letter-spacing: -1.7px; line-height: 1.08; }
+.lead { max-width: 550px; margin: 0; color: #64737e; font-size: 16px; line-height: 1.6; }
+.workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.panel { min-width: 0; padding: 23px; background: white; border: 1px solid #e6eaed; border-radius: 12px; box-shadow: 0 5px 18px #25374608; }
+.panel-heading { display: flex; gap: 13px; align-items: flex-start; margin-bottom: 20px; }
+.step { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; color: #228467; background: #e8f5f0; font-size: 11px; font-weight: 700; }
+h2 { margin: 0; color: #203544; font-size: 16px; }
+.panel-heading p { margin: 5px 0 0; color: #82909a; font-size: 12px; line-height: 1.45; }
+.upload { min-height: 142px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 7px; border: 1px dashed #b6c8c3; border-radius: 9px; background: #fbfdfc; cursor: pointer; }
+.upload:hover { border-color: #31a384; background: #f5fbf8; }
+.upload-icon { color: #299879; font-size: 23px; }
+.upload strong { color: #344a58; font-size: 13px; }
+.upload span:last-of-type { color: #89969e; font-size: 11px; }
+.upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.privacy { margin: 12px 0 0; color: #87949b; font-size: 11px; }
+.secondary-button { display: block; width: 100%; margin-top: 12px; padding: 10px 12px; color: #247b64; background: #e8f5f0; border: 0; border-radius: 7px; font-size: 12px; font-weight: 650; cursor: pointer; }
+.secondary-button:disabled { color: #8b9b95; background: #f0f3f2; cursor: not-allowed; }
+.message { margin: 12px 0 0; font-size: 12px; line-height: 1.5; }
+.success { color: #28785f; }
+.error { color: #b34e48; }
+.saved-resume { margin-top: 14px; padding: 12px; color: #3d5d51; background: #f4faf7; border-radius: 8px; font-size: 12px; }
+.saved-resume details { margin-top: 8px; }
+.saved-resume summary { cursor: pointer; color: #547a6d; }
+.saved-resume pre { max-height: 240px; overflow: auto; white-space: pre-wrap; color: #53636b; font: 11px/1.5 ui-monospace, monospace; }
+textarea { display: block; width: 100%; min-height: 142px; padding: 13px; resize: vertical; color: #344a58; border: 1px solid #e0e6e9; border-radius: 8px; outline: none; font: inherit; font-size: 13px; line-height: 1.5; }
+textarea:focus { border-color: #48ad91; box-shadow: 0 0 0 3px #48ad9118; }
+textarea::placeholder { color: #a4afb5; }
+.field-footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; color: #8a969d; font-size: 10px; }
+.primary-button { display: block; margin: 22px auto 28px; padding: 13px 20px; border: 0; border-radius: 8px; background: #239879; color: white; font-size: 13px; font-weight: 650; }
+.primary-button:disabled { background: #a9c8bd; cursor: not-allowed; }
+.primary-button:not(:disabled) { cursor: pointer; }
+.primary-button span { margin-left: 12px; }
+.result-placeholder { display: flex; gap: 15px; align-items: flex-start; padding: 22px; background: #edf2f4; border-radius: 10px; }
+.result-mark { display: grid; place-items: center; flex: 0 0 34px; height: 34px; color: #468477; background: #dcebe6; border-radius: 10px; }
+.result-placeholder h2 { margin: 2px 0 7px; }
+.result-placeholder p { max-width: 690px; margin: 0; color: #74838c; font-size: 12px; line-height: 1.55; }
+.analysis-error { color: #a54540 !important; }
+.analysis-loading { color: #347b68 !important; }
+.requirement-list { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.requirement { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; padding: 11px 13px; background: white; border-radius: 7px; font-size: 12px; }
+.requirement strong { color: #304550; font-weight: 600; }
+.requirement span { font-size: 11px; }
+.requirement small { grid-column: 1 / -1; color: #78878d; line-height: 1.45; }
+.requirement.found span { color: #278268; }
+.requirement.missing span { color: #a76e39; }
+.adaptation-panel { margin-top: 18px; padding: 22px; background: white; border: 1px solid #e6eaed; border-radius: 10px; }
+.adaptation-panel > p { color: #74838c; font-size: 12px; line-height: 1.5; }
+.comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.comparison label { color: #52636c; font-size: 12px; font-weight: 600; }
+.comparison textarea { margin-top: 8px; min-height: 250px; font-size: 12px; font-weight: 400; }
+#adaptation-message { color: #347b68; }
+.unverified-panel { margin-top: 14px; padding: 14px; color: #694d2e; background: #fff8eb; border: 1px solid #f0dfc0; border-radius: 8px; font-size: 12px; }
+.unverified-panel ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; padding: 0; list-style: none; }
+.unverified-panel li { padding: 5px 8px; background: white; border-radius: 5px; font-weight: 650; }
+.unverified-panel p { margin: 8px 0 0; color: #806b4e; }
+.fact-confirmation { display: flex; gap: 9px; align-items: flex-start; margin: 16px 0 0; color: #4f6069; font-size: 12px; line-height: 1.5; cursor: pointer; }
+.fact-confirmation input { margin-top: 2px; accent-color: #239879; }
+#approve-button { margin-left: 0; margin-bottom: 0; }
+.interview-panel { margin-top: 18px; padding: 22px; background: white; border: 1px solid #e6eaed; border-radius: 10px; }
+.interview-panel > p { color: #74838c; font-size: 12px; }
+.interview-questions { padding-left: 22px; color: #3d515c; font-size: 13px; line-height: 1.6; }
+.interview-questions li { padding: 4px 0 4px 5px; }
+footer { padding: 20px 0 36px; text-align: center; color: #89949a; font-size: 11px; }
+@media (max-width: 700px) { .intro { padding-top: 42px; } .workspace, .comparison { grid-template-columns: 1fr; } .panel { padding: 19px; } }
+
+.requirement.inferred { border-left: 4px solid #b7791f; background: #fff8e6; }
