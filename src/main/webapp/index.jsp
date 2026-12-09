@@ -73,9 +73,9 @@
             <label>Предложенный вариант<textarea id="adapted-resume" rows="12" readonly></textarea></label>
         </div>
         <div id="unverified-panel" class="unverified-panel" hidden>
-            <strong>Выбранные требования, не подтверждённые исходным резюме:</strong>
+            <strong>Выбранные требования, отсутствующие в исходном резюме дословно:</strong>
             <ul id="unverified-terms"></ul>
-            <p>Проверьте, как эти требования отражены в черновике. Также проверьте остальные правки: список не охватывает все возможные ошибки модели.</p>
+            <p>Проверьте черновик: выбранные пункты можно удалить или переформулировать. Проверьте остальные факты.</p>
         </div>
         <p id="adaptation-message" aria-live="polite"></p>
         <label class="fact-confirmation"><input id="facts-confirmed" type="checkbox" disabled> Я проверил итоговый текст и подтверждаю, что оставленные в нём сведения соответствуют действительности.</label>

@@ -21,6 +21,7 @@ public class ResumeAdaptationService {
             "Ты редактор резюме для любой профессии. Верни только JSON: " +
             "{\"edits\":[{\"original\":\"точная полная строка исходника\",\"replacement\":\"новая формулировка\"}]}. " +
             "Предложи до 4 полезных правок для выбранных требований: описания опыта, проектов, блока о себе и навыков. " +
+            "В первую очередь адаптируй раздел навыков под выбранные требования, если это улучшает резюме; не ограничивайся личными качествами. " +
             "original копируй дословно: целое предложение, полную строку или несколько соседних строк. " +
             "Не переписывай весь документ одной правкой. Не меняй заголовки, личные данные, контакты, " +
             "названия работодателей, должности, даты, образование, числа и достижения. " +
@@ -89,13 +90,28 @@ public class ResumeAdaptationService {
             edits.sort(Comparator.comparingInt((Edit edit) -> edit.start).reversed());
             StringBuilder draft = new StringBuilder(source);
             for (Edit edit : edits) draft.replace(edit.start, edit.end, edit.replacement);
-            String warning = rejected > 0 ? "Часть правок отклонена проверкой сохранности; соответствующие фрагменты оставлены исходными." : "";
-            if (edits.isEmpty()) warning += " Модель не предложила допустимых изменений. Показан исходный текст.";
+            addSelectedSkills(draft, review);
+            String warning = rejected > 0 ? "Не применено правок: " + rejected + ". Проверьте числа, контакты и отрицания в предложениях; также исходный фрагмент должен встречаться один раз." : "";
+            if (edits.isEmpty() && review.isEmpty()) warning += " Модель не предложила изменений: отредактируйте текст вручную.";
             return new ResumeAdaptation(draft.toString(), review, warning.trim());
         } catch (RuntimeException e) {
             return new ResumeAdaptation(source, review,
                     "Модель вернула неполный или некорректный список правок. Показан полный исходник; повторите попытку.");
         }
+    }
+
+    /** Отметка пользователя добавляет навык в редактируемый черновик, а не в исходник. */
+    private static void addSelectedSkills(StringBuilder draft, List<String> selected) {
+        List<String> missing = new ArrayList<>();
+        for (String item : selected) {
+            if (TextEvidence.find(draft.toString(), item, true).isEmpty()) missing.add(item.trim());
+        }
+        if (missing.isEmpty()) return;
+        StringBuilder addition = new StringBuilder("Дополнительные навыки:\n");
+        for (String item : missing) addition.append("• ").append(item).append('\n');
+        Matcher nextSection = Pattern.compile("(?imu)^\\h*(курсы и тренинги|дополнительная информация(?: о себе)?)\\h*$").matcher(draft);
+        if (nextSection.find()) draft.insert(nextSection.start(), addition.toString() + "\n");
+        else draft.append("\n\n").append(addition);
     }
 
     /** Небольшая модель иногда оборачивает каждую правку дополнительным массивом. */
@@ -111,21 +127,10 @@ public class ResumeAdaptationService {
         int start = source.indexOf(original);
         int end = start + original.length();
         if (start < 0 || source.indexOf(original, start + 1) >= 0) return null;
-        boolean wholeLines = (start == 0 || source.charAt(start - 1) == '\n')
-                && (end == source.length() || source.charAt(end) == '\n');
-        String before = source.substring(0, start).trim();
-        boolean sentence = (start == 0 || source.charAt(start - 1) == '\n' || before.matches("(?s).*[.!?]$"))
-                && original.matches("(?s).*[.!?]$")
-                && (end == source.length() || Character.isWhitespace(source.charAt(end)));
-        if (!wholeLines && !sentence) return null;
-        if (sentence && !replacement.trim().matches("(?s).*[.!?]$")) return null;
-        if (replacement.length() < original.length() * 0.65) return null;
         if (!tokens(NUMBERS, original).equals(tokens(NUMBERS, replacement))) return null;
         if (!tokens(CONTACTS, original).equals(tokens(CONTACTS, replacement))) return null;
-        // Названия из исходного фрагмента должны остаться в новой формулировке.
-        String normalizedReplacement = replacement.toLowerCase(java.util.Locale.ROOT);
         for (String name : tokens(LATIN_NAMES, original.toLowerCase(java.util.Locale.ROOT))) {
-            if (TextEvidence.find(normalizedReplacement, name, false).isEmpty()) return null;
+            if (TextEvidence.find(replacement, name, false).isEmpty()) return null;
         }
         // Не позволяем явно отрицательный факт превратить в положительное утверждение.
         Pattern negations = Pattern.compile("(?iu)(?<![\\p{L}])(не|нет|без)(?![\\p{L}])");

@@ -243,7 +243,7 @@ async function requestAdaptation() {
         factsConfirmed.disabled = false;
         approveButton.disabled = true;
         const reviewMessage = unverifiedTerms.children.length
-            ? "Проверьте выбранные требования, не найденные в исходнике, и все правки. Список не является полной проверкой достоверности."
+            ? "Проверьте весь итоговый текст: буквальный поиск мог не распознать другие формулировки."
             : "Проверьте весь итоговый текст. Исходное резюме не изменено.";
         adaptationMessage.textContent = data.warning ? `${data.warning} ${reviewMessage}` : reviewMessage;
     } catch (error) {

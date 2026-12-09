@@ -45,9 +45,11 @@ public class VacancyAnalysisService {
             throw new IllegalStateException("Сначала загрузите базовое резюме.");
         }
 
-        String requirementsText = vacancyText.split("(?imu)^\\h*Условия\\h*:", 2)[0];
+        String requirementsText = vacancyText.replaceFirst(
+                "(?ims)^\\h*Условия\\h*:.*?(?=^\\h*Ключевые навыки\\h*:?[\\h]*$|\\z)", "");
         String modelResponse = ollamaClient.chatJson(SYSTEM_PROMPT, requirementsText);
         List<VacancyRequirement> requirements = parseRequirements(modelResponse, resume.getContent(), requirementsText);
+        addListedSkills(requirements, requirementsText, resume.getContent());
         if (requirements.isEmpty()) {
             throw new IOException("Модель не нашла требований. Попробуйте уточнить текст вакансии.");
         }
@@ -59,6 +61,20 @@ public class VacancyAnalysisService {
         int analysisId = analysisDao.save(resume.getId(), vacancyText, summary, matchPercent, requirements);
         return new VacancyAnalysis(analysisId, summary, matchPercent, requirements,
                 findSharedNames(requirementsText, resume.getContent()));
+    }
+
+    /** Явный список навыков после заголовка не зависит от полноты ответа модели. */
+    private static void addListedSkills(List<VacancyRequirement> requirements, String vacancy, String resume) {
+        Matcher section = Pattern.compile("(?imu)^\\h*Ключевые навыки\\h*:?\\h*$").matcher(vacancy);
+        if (!section.find()) return;
+        for (String line : vacancy.substring(section.end()).split("\\R")) {
+            String skill = line.trim().replaceFirst("^[-•*]\\s*", "");
+            if (skill.isEmpty()) continue;
+            if (skill.length() > 100 || skill.endsWith(":")) break;
+            if (requirements.stream().anyMatch(r -> r.getText().equalsIgnoreCase(skill))) continue;
+            String evidence = TextEvidence.find(resume, skill, true);
+            requirements.add(new VacancyRequirement(skill, !evidence.isEmpty(), evidence));
+        }
     }
 
     /** Отдельно показываем названия внутри сложных требований, без влияния на оценку. */

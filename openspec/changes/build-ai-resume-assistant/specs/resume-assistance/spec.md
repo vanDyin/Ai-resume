@@ -57,7 +57,7 @@ The system SHALL tolerate requirement entries returned as strings or objects and
 - **THEN** система показывает понятную просьбу сократить входной текст или повторить анализ вместо общей ошибки разбора
 
 ### Requirement: Адаптация сохраняет факты кандидата
-The system SHALL rewrite resume text for relevance to provided vacancy wording without silently presenting unsupported qualifications, experience, dates, metrics, or achievements as verified facts. It SHALL preserve the source sections and fields and SHALL NOT append vacancy text or employer requirements to the resume.
+The system SHALL rewrite resume text for relevance to provided vacancy wording without silently presenting unsupported qualifications, experience, dates, metrics, or achievements as verified facts. It SHALL preserve source sections and fields. Requirements explicitly selected by the user may be added as editable skills in the draft; the user reviews and approves the result.
 
 #### Scenario: Формулировки адаптированы
 - **WHEN** для резюме задан текст вакансии
